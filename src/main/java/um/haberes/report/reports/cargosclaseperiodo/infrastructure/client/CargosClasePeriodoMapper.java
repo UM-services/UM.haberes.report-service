@@ -16,10 +16,10 @@ public class CargosClasePeriodoMapper {
             return null;
         }
         return new CargoClasePeriodoDetalle(dto.getLegajoId(), dto.getCargoClaseId(),
-                dto.getGeograficaId());
+                dto.getGeograficaId(), toVigencia(dto.getCargoClasePeriodo()));
     }
 
-    public CargoClasePeriodoVigencia toVigencia(CargoClasePeriodoDto dto) {
+    private CargoClasePeriodoVigencia toVigencia(CargoClasePeriodoDto dto) {
         if (dto == null) {
             return null;
         }
