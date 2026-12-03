@@ -5,6 +5,23 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.4] - 2026-12-03
+
+### Fixed
+- El reporte «Cargos con Clase por Facultad» toma la descripción, el período y las horas de la
+  vigencia propia de cada detalle (`cargoClasePeriodo` anidado que devuelve
+  `/cargoclasedetalle/facultad/{facultadId}/{anho}/{mes}`), en lugar de un mapa indexado por
+  `cargoClaseId` que repetía en todas las filas la primera vigencia del cargo (por ejemplo,
+  «Odontología» en todos los cargos de la Facultad de Ciencias de la Salud). El detalle ahora
+  transporta su `CargoClasePeriodoVigencia`, por lo que el caso de uso no vuelve a unir dos
+  colecciones. Se eliminan `CargoClasePeriodoCatalogPort`, su adapter Feign y
+  `CargoClasePeriodoClient` (también del plan de refactor); el reporte hace una sola consulta
+  de detalles por facultad/período.
+- `BuildCargosClasePeriodoContentUseCaseTest` incorpora un caso de regresión con dos legajos que
+  comparten `cargoClaseId` pero tienen distinta vigencia, verificando descripción, desde, hasta y
+  horas de cada fila. Los fixtures `cargosclaseperiodo/normal` y `vacio` reflejan el detalle con
+  su período anidado. Suite completa: 250 tests verdes.
+
 ## [0.10.3] - 2026-11-25
 
 ### Fixed

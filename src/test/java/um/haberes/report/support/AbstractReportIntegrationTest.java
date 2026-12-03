@@ -12,7 +12,6 @@ import um.haberes.report.shared.infrastructure.client.haberes.core.client.BonoIm
 import um.haberes.report.shared.infrastructure.client.haberes.core.client.BonoLoteClient;
 import um.haberes.report.shared.infrastructure.client.haberes.core.client.CargoClaseClient;
 import um.haberes.report.shared.infrastructure.client.haberes.core.client.CargoClaseDetalleClient;
-import um.haberes.report.shared.infrastructure.client.haberes.core.client.CargoClasePeriodoClient;
 import um.haberes.report.shared.infrastructure.client.haberes.core.client.CargoClient;
 import um.haberes.report.shared.infrastructure.client.haberes.core.client.CargoLiquidacionClient;
 import um.haberes.report.shared.infrastructure.client.haberes.core.client.CargoTipoClient;
@@ -90,8 +89,6 @@ public abstract class AbstractReportIntegrationTest {
     protected CargoClaseClient cargoClaseClient;
     @MockitoBean
     protected CargoClaseDetalleClient cargoClaseDetalleClient;
-    @MockitoBean
-    protected CargoClasePeriodoClient cargoClasePeriodoClient;
     @MockitoBean
     protected CargoClient cargoClient;
     @MockitoBean

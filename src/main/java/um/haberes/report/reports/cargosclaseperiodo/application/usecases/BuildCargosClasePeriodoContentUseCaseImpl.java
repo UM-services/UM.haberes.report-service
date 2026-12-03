@@ -12,7 +12,6 @@ import um.haberes.report.reports.cargosclaseperiodo.domain.model.CargosClasePeri
 import um.haberes.report.reports.cargosclaseperiodo.domain.ports.in.BuildCargosClasePeriodoContentUseCase;
 import um.haberes.report.reports.cargosclaseperiodo.domain.ports.out.CargoClaseCatalogPort;
 import um.haberes.report.reports.cargosclaseperiodo.domain.ports.out.CargoClaseDetalleCatalogPort;
-import um.haberes.report.reports.cargosclaseperiodo.domain.ports.out.CargoClasePeriodoCatalogPort;
 import um.haberes.report.shared.domain.model.ClaseResumen;
 import um.haberes.report.shared.domain.model.FacultadResumen;
 import um.haberes.report.shared.domain.model.GeograficaResumen;
@@ -45,7 +44,6 @@ public class BuildCargosClasePeriodoContentUseCaseImpl
     private final GeograficaCatalogPort geograficaCatalogPort;
     private final ClaseCatalogPort claseCatalogPort;
     private final CargoClaseDetalleCatalogPort detalleCatalogPort;
-    private final CargoClasePeriodoCatalogPort vigenciaCatalogPort;
     private final CargoClaseCatalogPort cargoClaseCatalogPort;
 
     @Override
@@ -67,17 +65,12 @@ public class BuildCargosClasePeriodoContentUseCaseImpl
                 .filter(clase -> clase.getClaseId() != null)
                 .collect(Collectors.toMap(ClaseResumen::getClaseId, c -> c, (a, b) -> a));
 
-        // Una llamada por período/facultad en lugar de una por legajo (detalles y vigencias).
+        // Una llamada por período/facultad: cada detalle trae su propia vigencia.
         Map<Long, List<CargoClasePeriodoDetalle>> detallesPorLegajo =
                 detalleCatalogPort.findAllByFacultad(facultadId, anho, mes).stream()
                         .filter(Objects::nonNull)
                         .filter(detalle -> detalle.legajoId() != null)
                         .collect(Collectors.groupingBy(CargoClasePeriodoDetalle::legajoId));
-        Map<Long, CargoClasePeriodoVigencia> vigencias = vigenciaCatalogPort
-                .findAllByFacultad(facultadId).stream()
-                .filter(Objects::nonNull)
-                .filter(vigencia -> vigencia.cargoClaseId() != null)
-                .collect(Collectors.toMap(CargoClasePeriodoVigencia::cargoClaseId, v -> v, (a, b) -> a));
 
         // La definición del cargo con clase se resuelve una vez por cargoClaseId.
         Map<Long, Optional<CargoClasePeriodoDefinicion>> definiciones = new HashMap<>();
@@ -98,7 +91,7 @@ public class BuildCargosClasePeriodoContentUseCaseImpl
                 if (detalle == null || detalle.cargoClaseId() == null) {
                     continue;
                 }
-                Fila fila = buildFila(persona, detalle, vigencias, definiciones, geograficas, clases);
+                Fila fila = buildFila(persona, detalle, definiciones, geograficas, clases);
                 if (fila == null) {
                     continue;
                 }
@@ -119,13 +112,13 @@ public class BuildCargosClasePeriodoContentUseCaseImpl
     }
 
     private Fila buildFila(PersonaResumen persona, CargoClasePeriodoDetalle detalle,
-                           Map<Long, CargoClasePeriodoVigencia> vigencias,
                            Map<Long, Optional<CargoClasePeriodoDefinicion>> definiciones,
                            Map<Integer, GeograficaResumen> geograficas,
                            Map<Integer, ClaseResumen> clases) {
-        CargoClasePeriodoVigencia vigencia = vigencias.get(detalle.cargoClaseId());
+        CargoClasePeriodoVigencia vigencia = detalle.vigencia();
         if (vigencia == null) {
-            log.warn("No se encontro periodo para cargoClaseId {}", detalle.cargoClaseId());
+            log.warn("No se encontro periodo para el detalle del legajo {} con cargoClaseId {}",
+                    detalle.legajoId(), detalle.cargoClaseId());
             return null;
         }
 
