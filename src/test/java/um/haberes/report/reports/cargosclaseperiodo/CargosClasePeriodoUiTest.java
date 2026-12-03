@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.CargoClaseDetalleDto;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.CargoClaseDto;
-import um.haberes.report.shared.infrastructure.client.haberes.core.dto.CargoClasePeriodoDto;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.ClaseDto;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.FacultadDto;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.GeograficaDto;
@@ -86,14 +85,11 @@ class CargosClasePeriodoUiTest extends AbstractReportIntegrationTest {
                 .thenReturn(Fixtures.list(fixture, "clases", ClaseDto.class));
 
         List<CargoClaseDetalleDto> detalles = new ArrayList<>();
-        List<CargoClasePeriodoDto> periodos = new ArrayList<>();
         for (PersonaDto persona : Fixtures.list(fixture, "personas", PersonaDto.class)) {
             Long legajoId = persona.getLegajoId();
             detalles.addAll(Fixtures.list(fixture, "detalles" + legajoId, CargoClaseDetalleDto.class));
-            periodos.addAll(Fixtures.list(fixture, "periodos" + legajoId, CargoClasePeriodoDto.class));
         }
         when(cargoClaseDetalleClient.findAllByFacultad(2, 2026, 9)).thenReturn(detalles);
-        when(cargoClasePeriodoClient.findAllByFacultad(2)).thenReturn(periodos);
 
         for (CargoClaseDto cargoClase : Fixtures.list(fixture, "cargoClases", CargoClaseDto.class)) {
             when(cargoClaseClient.findByCargoClaseId(cargoClase.getCargoClaseId())).thenReturn(cargoClase);

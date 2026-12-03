@@ -522,7 +522,7 @@ el baseline. Cada diff respecto del legacy esta declarado en
 - Modelos: `CargoClasePeriodoDetalle`, `CargoClasePeriodoVigencia`,
   `CargoClasePeriodoDefinicion`, `CargosClasePeriodoContent` (sede → filas).
 - Puertos: `GenerateCargosClasePeriodoReportUseCase` (in); `CargoClaseDetalleCatalogPort`,
-  `CargoClasePeriodoCatalogPort`, `CargoClaseCatalogPort`, `CargosClasePeriodoPdfRenderer` (out).
+  `CargoClaseCatalogPort`, `CargosClasePeriodoPdfRenderer` (out).
 - Caso de uso: agrupa por sede y la emite **alfabeticamente** (C4); lista null = vacia,
   vigencia/cargo/clase/sede faltante = fila omitida con `warn` (C2), `toMap` con merge (C3),
   documento siempre cerrado (C1) y facultad ausente = encabezado sin nombre (C2).

@@ -1,22 +1,66 @@
 {
-  "facultad": { "facultadId": 2, "nombre": "Facultad de Ingeniería", "reducido": "FI" },
+  "facultad": {
+    "facultadId": 2,
+    "nombre": "Facultad de Ingeniería",
+    "reducido": "FI"
+  },
   "personas": [
-    { "legajoId": 1001, "apellido": "Gómez", "nombre": "Ana" },
-    { "legajoId": 1002, "apellido": "Pérez", "nombre": "Juan" }
+    {
+      "legajoId": 1001,
+      "apellido": "Gómez",
+      "nombre": "Ana"
+    },
+    {
+      "legajoId": 1002,
+      "apellido": "Pérez",
+      "nombre": "Juan"
+    }
   ],
   "geograficas": [
-    { "geograficaId": 1, "nombre": "Campus Universitario", "reducido": "CU" },
-    { "geograficaId": 2, "nombre": "Sede Centro", "reducido": "SC" },
-    { "geograficaId": 3, "nombre": "Sede San Rafael", "reducido": "SR" }
+    {
+      "geograficaId": 1,
+      "nombre": "Campus Universitario",
+      "reducido": "CU"
+    },
+    {
+      "geograficaId": 2,
+      "nombre": "Sede Centro",
+      "reducido": "SC"
+    },
+    {
+      "geograficaId": 3,
+      "nombre": "Sede San Rafael",
+      "reducido": "SR"
+    }
   ],
   "clases": [
-    { "claseId": 1, "nombre": "Primera", "valorHora": 111.25 },
-    { "claseId": 2, "nombre": "Segunda", "valorHora": 222.50 }
+    {
+      "claseId": 1,
+      "nombre": "Primera",
+      "valorHora": 111.25
+    },
+    {
+      "claseId": 2,
+      "nombre": "Segunda",
+      "valorHora": 222.5
+    }
   ],
   "cargoClases": [
-    { "cargoClaseId": 501, "nombre": "Profesor Titular", "claseId": 1 },
-    { "cargoClaseId": 502, "nombre": "Jefe de Trabajos Prácticos", "claseId": 2 },
-    { "cargoClaseId": 503, "nombre": "Ayudante de Primera", "claseId": 2 }
+    {
+      "cargoClaseId": 501,
+      "nombre": "Profesor Titular",
+      "claseId": 1
+    },
+    {
+      "cargoClaseId": 502,
+      "nombre": "Jefe de Trabajos Prácticos",
+      "claseId": 2
+    },
+    {
+      "cargoClaseId": 503,
+      "nombre": "Ayudante de Primera",
+      "claseId": 2
+    }
   ],
   "detalles1001": [
     {
@@ -29,7 +73,18 @@
       "geograficaId": 1,
       "horas": 10,
       "valorHora": 111.25,
-      "liquidado": 1
+      "liquidado": 1,
+      "cargoClasePeriodoId": 9001,
+      "cargoClasePeriodo": {
+        "cargoClasePeriodoId": 9001,
+        "legajoId": 1001,
+        "cargoClaseId": 501,
+        "periodoDesde": 202601,
+        "periodoHasta": 202612,
+        "horas": 10,
+        "valorHora": 111.25,
+        "descripcion": "Cargo ordinario"
+      }
     },
     {
       "cargoClaseDetalleId": 7002,
@@ -40,8 +95,19 @@
       "facultadId": 2,
       "geograficaId": 1,
       "horas": 6,
-      "valorHora": 222.50,
-      "liquidado": 0
+      "valorHora": 222.5,
+      "liquidado": 0,
+      "cargoClasePeriodoId": 9002,
+      "cargoClasePeriodo": {
+        "cargoClasePeriodoId": 9002,
+        "legajoId": 1001,
+        "cargoClaseId": 502,
+        "periodoDesde": 202603,
+        "periodoHasta": 202609,
+        "horas": 6,
+        "valorHora": 222.5,
+        "descripcion": "Licencia parcial"
+      }
     }
   ],
   "detalles1002": [
@@ -54,42 +120,19 @@
       "facultadId": 2,
       "geograficaId": 3,
       "horas": 4,
-      "valorHora": 222.50,
-      "liquidado": 1
-    }
-  ],
-  "periodos1001": [
-    {
-      "cargoClasePeriodoId": 9001,
-      "legajoId": 1001,
-      "cargoClaseId": 501,
-      "periodoDesde": 202601,
-      "periodoHasta": 202612,
-      "horas": 10,
-      "valorHora": 111.25,
-      "descripcion": "Cargo ordinario"
-    },
-    {
-      "cargoClasePeriodoId": 9002,
-      "legajoId": 1001,
-      "cargoClaseId": 502,
-      "periodoDesde": 202603,
-      "periodoHasta": 202609,
-      "horas": 6,
-      "valorHora": 222.50,
-      "descripcion": "Licencia parcial"
-    }
-  ],
-  "periodos1002": [
-    {
+      "valorHora": 222.5,
+      "liquidado": 1,
       "cargoClasePeriodoId": 9003,
-      "legajoId": 1002,
-      "cargoClaseId": 503,
-      "periodoDesde": 202602,
-      "periodoHasta": 202612,
-      "horas": 4,
-      "valorHora": 222.50,
-      "descripcion": "Ayudante interino"
+      "cargoClasePeriodo": {
+        "cargoClasePeriodoId": 9003,
+        "legajoId": 1002,
+        "cargoClaseId": 503,
+        "periodoDesde": 202602,
+        "periodoHasta": 202612,
+        "horas": 4,
+        "valorHora": 222.5,
+        "descripcion": "Ayudante interino"
+      }
     }
   ]
 }
