@@ -9,6 +9,7 @@
 ![Apache Maven](https://img.shields.io/badge/Apache%20Maven-3.8.8%2B-C71A36?logo=apachemaven&logoColor=white)
 ![Apache POI](https://img.shields.io/badge/Apache%20POI-6.0.0-D22128?logo=apache&logoColor=white)
 ![OpenPDF](https://img.shields.io/badge/OpenPDF-3.0.5-blue)
+![ZXing](https://img.shields.io/badge/ZXing-3.5.3-blue)
 ![Caffeine](https://img.shields.io/badge/Caffeine-Cache-blue)
 ![JUnit](https://img.shields.io/badge/JUnit-6-25A162?logo=junit5&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Container-2496ED?logo=docker&logoColor=white)
@@ -31,6 +32,7 @@ Servicio de generación y gestión de reportes que forma parte de la arquitectur
 - Spring Boot Mail
 - SpringDoc OpenAPI 3.1.1
 - OpenPDF 3.0.5
+- ZXing 3.5.3 (QR de verificación)
 - Apache POI 6.0.0
 - Caffeine Cache
 - Lombok
@@ -43,6 +45,8 @@ Servicio de generación y gestión de reportes que forma parte de la arquitectur
 ## Características Principales
 
 - Generación de reportes en múltiples formatos (PDF, Excel)
+- Recibo de haberes en PDF con QR de verificación, gráfico de contribuciones y acceso
+  público por código
 - Integración con el sistema de microservicios UM
 - Caché implementado con Caffeine
 - Monitoreo mediante Spring Actuator
@@ -78,7 +82,10 @@ Los 25 reportes migrados son: `anotador`, `basicosperiodo`, `bono`, `cantidadcar
 `designacionesdetalle`, `designacionesdocente`, `detallecodigo`, `docentessede`, `excluidos`,
 `fusiondocente`,
 `historicoasignacioncargos`, `librosueldos`, `liquidables`, `novedadesdocentes`, `sheet`,
-`totalescodigo` y `totalesgenerales`. El detalle de la migración y el mapa bug→corrección están en
+`totalescodigo` y `totalesgenerales`. El slice `recibo` agrega la impresión del recibo de
+haberes emitido —a partir del snapshot inmutable que devuelve `haberes-core`— con QR de
+verificación, gráfico de contribuciones y salida individual o por lote. El detalle de la
+migración y el mapa bug→corrección están en
 [`REFACTOR_HEXAGONAL_PLAN.md`](REFACTOR_HEXAGONAL_PLAN.md) y
 [`REFACTOR_HEXAGONAL_NOTES.md`](REFACTOR_HEXAGONAL_NOTES.md).
 
@@ -97,6 +104,19 @@ PDF y el XLSX muestran lo mismo. El gateway inyecta `X-API-Key` sólo en
 `/api/haberes/report/ui/**` y `ApiKeyFilter` la valida; las rutas legacy que consume `bonos.vb6`
 no pasan por el filtro, así que la funcionalidad previa no se altera.
 
+El recibo usa un camino propio fuera de `/ui/**`:
+
+```
+GET /api/haberes/report/publico/recibo/pdf/{codigo}  -> PDF inline
+```
+
+`ApiKeyFilter` sólo intercepta `/api/haberes/report/ui/**`, así que esta ruta pública no pide
+API key: el código de verificación del recibo actúa como token de capacidad. El servicio pide
+el recibo a `haberes-core` (`/recibo/publico/{codigo}/recibo`) y registra el evento de descarga
+`PORTAL` con la IP del trabajador (`X-Forwarded-For`, o `getRemoteAddr()` si no viene); si ese
+registro falla, la descarga continúa igual. La descarga por lote
+(`GET /ui/recibo/zip/{jobId}`) arma un ZIP con un PDF por recibo emitido para el job.
+
 La suite de caracterización (`src/test/java/.../reports`) compara el PDF/XLSX generado
 contra un baseline legacy congelado; toda diferencia aprobada se declara en
 `src/test/resources/golden/expected-fixes.yml`.
@@ -114,6 +134,7 @@ renombra sin actualizarla, el build falla.
 | `excluidos` | ✓ | ✓ | ✓ | |
 | `bonoDependencia` | ✓ | ✓ (consolidado) | — | `sendBono/{legajoId}/{anho}/{mes}` (envío unitario del masivo); el PDF se genera en un job (`POST /pdf/...` + `GET /pdf/job/{jobId}` y `/file`) y la descarga directa sigue disponible |
 | `historicoCargos` | ✓ (sólo aviso) | ✓ (sólo encabezado) | — | El cuerpo nunca se implementó en el sistema previo |
+| `recibo` | — | ✓ (inline) | — | `zip/{jobId}` → ZIP con un PDF por recibo del lote emitido en `haberes-core` |
 | `bono` (individual) | — | ✓ inline | — | `sendBono/{legajoId}/{anho}/{mes}` |
 
 Excepciones justificadas: `bonoDependencia` entrega un PDF consolidado de recibos (el XLSX no
@@ -124,8 +145,9 @@ aporta) y `historicoCargos` no tiene cuerpo hasta que exista una spec de product
 | Grupo | Cantidad | Consumidor | Estado |
 |---|---|---|---|
 | Rutas legacy (`/api/haberes/report/<slice>/...`) | 24 | `bonos.vb6` (`Bonos.exe`) | Se mantienen intactas hasta dar de baja el cliente de escritorio |
-| Namespace `/ui/**` | 65 | `haberes-frontend` (`feature-consultas`, `feature-bonos`) | Detrás de la API key del gateway |
-| Endpoints de lectura agregados en `haberes-core` para reportes (`persona/liquidado`, `novedadacumulado/codigo`, `legajocursoCantidad/periodo`, `cargoliquidacion/periodo` y `/todos`, `cargoclasedetalle/periodo`, `liquidacion-adicional/periodo`, `bono/dependencia/.../print-prepare` y `bono/dependencia/.../lote`) | 9 | Sólo este servicio (Feign) | Internos: no se exponen al navegador |
+| Namespace `/ui/**` | 67 | `haberes-frontend` (`feature-consultas`, `feature-bonos`) | Detrás de la API key del gateway |
+| `publico/recibo/pdf/{codigo}` | 1 | Portal del trabajador | Público: el código de verificación es el token de capacidad |
+| Endpoints de lectura agregados en `haberes-core` para reportes (`persona/liquidado`, `novedadacumulado/codigo`, `legajocursoCantidad/periodo`, `cargoliquidacion/periodo` y `/todos`, `cargoclasedetalle/periodo`, `liquidacion-adicional/periodo`, `bono/dependencia/.../print-prepare`, `bono/dependencia/.../lote`, `recibo/{reciboId}`, `recibo/lote/{jobId}/recibos` y `recibo/publico/{codigo}/recibo` y `/evento`) | 10 | Sólo este servicio (Feign) | Internos: no se exponen al navegador |
 | `cursocargocontratado/periodo/{anho}/{mes}` (tesoreria-core) | 1 | Sólo este servicio (Feign) | Interno |
 
 - La lógica legacy de planillas (`SheetService`, `ContratadoService`, `LibroSueldoService`) sigue
@@ -188,6 +210,12 @@ Si `haberes-core` corre con `app.seguridad.token-required=true`, definir la vari
 servicio (`report:<token>`). `FeignServiceTokenConfig` lo envía como `Authorization: Bearer` en
 cada llamada Feign que no traiga su propio header; si la variable está vacía, las requests salen
 sin cambios.
+
+### URL de verificación de recibos
+
+El QR del recibo apunta a `app.recibo.verificacion-url`, que por defecto es
+`https://haberes.um.edu.ar/verificar-recibo` y se puede sobrescribir con la variable de entorno
+`APP_RECIBO_VERIFICACION_URL`. El PDF agrega el código de verificación al final de esa URL.
 
 ## Desarrollo
 
