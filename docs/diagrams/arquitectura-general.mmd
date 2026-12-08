@@ -29,6 +29,7 @@ graph TD
     J[SMTP Mail Server]
 
     A -->|REST /ui/| GW
+    A -->|REST /publico/recibo| WEB
     GW -->|X-API-Key| WEB
     B -->|REST legacy| WEB
     WEB --> APP
