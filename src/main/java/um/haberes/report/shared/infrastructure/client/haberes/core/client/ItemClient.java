@@ -41,7 +41,4 @@ public interface ItemClient {
                                          @PathVariable("anho") Integer anho,
                                          @PathVariable("mes") Integer mes);
 
-    @GetMapping("/onlyETEC/{legajoId}/{anho}/{mes}")
-    Boolean onlyETEC(@PathVariable Long legajoId, @PathVariable Integer anho, @PathVariable Integer mes);
-
 }

@@ -5,6 +5,14 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.1] - 2026-12-08
+
+### Removed
+- Se elimina el método Feign `ItemClient.onlyETEC(...)` y el campo `incluidoEtec` de
+  `CodigoDto`: restos de la lógica ETEC que ya no tenían ninguna referencia en el código
+  principal, los tests ni los fixtures. No cambia el comportamiento de ningún reporte ni el
+  contrato público del servicio.
+
 ## [0.11.0] - 2026-12-08
 
 ### Added
