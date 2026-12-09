@@ -87,3 +87,6 @@ GET /api/haberes/report/ui/excluidos/xlsx/{anho}/{mes} | um.haberes.report.repor
 GET /api/haberes/report/ui/bonoDependencia/pdf/job/{jobId} | um.haberes.report.reports.bono.BonosDependenciaUiTest#devuelveElEstadoDelJobDePdf
 GET /api/haberes/report/ui/bonoDependencia/pdf/job/{jobId}/file | um.haberes.report.reports.bono.BonosDependenciaUiTest#descargaElPdfDelJobTerminado
 GET /api/haberes/report/ui/bonoDependencia/sendBono/{legajoId}/{anho}/{mes} | um.haberes.report.reports.bono.BonosDependenciaUiTest#enviaUnBonoSinAuditar
+GET /api/haberes/report/ui/recibo/pdf/{reciboId} | um.haberes.report.reports.recibo.infrastructure.render.ReciboPdfRendererImplTest#generaUnPdfConLasCuatroSecciones
+GET /api/haberes/report/ui/recibo/zip/{jobId} | um.haberes.report.reports.recibo.infrastructure.render.ReciboPdfRendererImplTest#generaUnPdfConLasCuatroSecciones
+GET /api/haberes/report/publico/recibo/pdf/{codigo} | um.haberes.report.reports.recibo.infrastructure.render.ReciboPdfRendererImplTest#generaUnPdfConLasCuatroSecciones

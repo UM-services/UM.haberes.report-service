@@ -10,7 +10,10 @@ import java.time.Clock;
 
 @Configuration
 @EnableCaching
-@EnableFeignClients(basePackages = "um.haberes.report.shared.infrastructure.client")
+@EnableFeignClients(basePackages = {
+        "um.haberes.report.shared.infrastructure.client",
+        "um.haberes.report.reports.recibo.infrastructure.client"
+})
 @PropertySource("classpath:config/haberes.properties")
 public class ReportConfiguration {
 

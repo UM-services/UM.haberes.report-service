@@ -5,6 +5,44 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.1] - 2026-12-08
+
+### Removed
+- Se elimina el método Feign `ItemClient.onlyETEC(...)` y el campo `incluidoEtec` de
+  `CodigoDto`: restos de la lógica ETEC que ya no tenían ninguna referencia en el código
+  principal, los tests ni los fixtures. No cambia el comportamiento de ningún reporte ni el
+  contrato público del servicio.
+
+## [0.11.0] - 2026-12-08
+
+### Added
+- Nuevo slice `recibo`: imprime en PDF el recibo de haberes a partir del snapshot inmutable que
+  devuelve `haberes-core` (`GET /recibo/{reciboId}`). El documento arma cuatro secciones —
+  identificación del trabajador y del período, contribuciones y costo del empleador con gráfico
+  de torta por rubro, remunerativos/no remunerativos/deducciones y sueldo neto en números y
+  letras— y cierra con el hash SHA-256 del contenido, el código de verificación y un QR que
+  apunta a `app.recibo.verificacion-url` (`APP_RECIBO_VERIFICACION_URL`, por defecto
+  `https://haberes.um.edu.ar/verificar-recibo`). El gráfico y el QR se generan como PNG en
+  memoria (`PieChart`, `QrCode`) con la nueva dependencia ZXing 3.5.3 (`core` y `javase`).
+- Endpoints del recibo: `GET /api/haberes/report/ui/recibo/pdf/{reciboId}` (PDF inline),
+  `GET /api/haberes/report/ui/recibo/zip/{jobId}` (ZIP con un PDF por recibo del lote, nombres
+  `recibo-<numero>-<reciboId>.pdf`) y `GET /api/haberes/report/publico/recibo/pdf/{codigo}`.
+  La ruta pública queda fuera de `/ui/**`, así que `ApiKeyFilter` no la intercepta y el código
+  de verificación funciona como token de capacidad; el servicio registra el evento `PORTAL` en
+  `haberes-core` con la IP del trabajador y no bloquea la descarga si ese registro falla.
+- `ReciboClient` (Feign) consume `/recibo/{reciboId}`, `/recibo/lote/{jobId}/recibos`,
+  `/recibo/publico/{codigo}/recibo` y `/recibo/publico/{codigo}/evento`; se habilita su paquete
+  en `@EnableFeignClients`.
+- `ReciboPdfRendererImplTest` verifica que el PDF se genera en una página con las cuatro
+  secciones y sus totales. La matriz de formatos (`UiFormatMatrixTest`) y los contratos
+  `endpoints.txt`/`coverage.txt` incorporan el reporte `recibo` con `pdf` y `zip`, y la ruta
+  pública.
+
+### Changed
+- README: se documentan el slice `recibo`, el namespace `/ui/recibo` y la ruta pública, la
+  variable `APP_RECIBO_VERIFICACION_URL` y la dependencia ZXing; el conteo de endpoints `/ui/**`
+  pasa a 67 y el de endpoints internos de `haberes-core` a 10.
+
 ## [0.10.4] - 2026-12-03
 
 ### Fixed

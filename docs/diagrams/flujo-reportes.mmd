@@ -35,6 +35,19 @@ sequenceDiagram
         Web-->>Client: PDF consolidado terminado
     end
 
+    opt Recibo público y lote (recibo)
+        Client->>Web: GET /publico/recibo/pdf/{codigo}
+        Web->>UC: ReciboPdfService.generarPorCodigo
+        UC->>Adapter: GET /recibo/publico/{codigo}/recibo
+        Adapter->>Core: OpenFeign con la IP del trabajador
+        UC->>Render: ReciboPdfRenderer.render
+        Web-->>Client: PDF inline
+        Client->>Web: GET /ui/recibo/zip/{jobId}
+        Web->>UC: ReciboLotePdfService.generarZip
+        UC->>Adapter: GET /recibo/lote/{jobId}/recibos
+        Web-->>Client: ZIP de recibos
+    end
+
     opt Envío por email
         Client->>Web: sendBono
         Web->>UC: SendBonoUseCase

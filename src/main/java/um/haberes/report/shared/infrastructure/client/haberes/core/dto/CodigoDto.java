@@ -19,8 +19,6 @@ public class CodigoDto {
 
     private byte transferible = 0;
 
-    private byte incluidoEtec = 0;
-
     private Long afipConceptoSueldoIdPrimerSemestre;
 
     private Long afipConceptoSueldoIdSegundoSemestre;

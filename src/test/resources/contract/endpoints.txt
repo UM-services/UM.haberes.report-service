@@ -87,3 +87,7 @@ POST /api/haberes/report/ui/bonoDependencia/pdf/{anho}/{mes}/{dependenciaId}/{sa
 GET /api/haberes/report/ui/bonoDependencia/pdf/job/{jobId}
 GET /api/haberes/report/ui/bonoDependencia/pdf/job/{jobId}/file
 GET /api/haberes/report/ui/bonoDependencia/sendBono/{legajoId}/{anho}/{mes}
+
+GET /api/haberes/report/ui/recibo/pdf/{reciboId}
+GET /api/haberes/report/ui/recibo/zip/{jobId}
+GET /api/haberes/report/publico/recibo/pdf/{codigo}

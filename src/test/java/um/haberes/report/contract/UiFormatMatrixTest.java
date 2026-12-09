@@ -48,7 +48,8 @@ class UiFormatMatrixTest {
             Map.entry("cargosClasePeriodo", Set.of("data", "pdf", "xlsx")),
             Map.entry("historicoCargos", Set.of("data", "pdf")),
             Map.entry("bonoDependencia", Set.of("data", "pdf", "sendBono")),
-            Map.entry("bono", Set.of("generatePdf", "sendBono")));
+            Map.entry("bono", Set.of("generatePdf", "sendBono")),
+            Map.entry("recibo", Set.of("pdf", "zip")));
 
     @Test
     void cadaReportePublicaLosFormatosDefinidosEnLaMatriz() {
