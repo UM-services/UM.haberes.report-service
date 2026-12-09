@@ -10,6 +10,8 @@ app:
   mail:
     username: uid
     password: pwd
+  recibo:
+    verificacion-url: ${APP_RECIBO_VERIFICACION_URL:https://haberes.um.edu.ar/verificar-recibo}
 
 server:
   port: ${app.port}
