@@ -1,6 +1,10 @@
 package um.haberes.report.reports.historicoasignacioncargos;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.support.AbstractReportIntegrationTest;
@@ -23,9 +27,9 @@ class HistoricoAsignacionCargosUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
-        assertThat(json.get("categoriaId").asText()).isEqualTo("5");
-        assertThat(json.get("aviso").asText()).contains("no tiene cuerpo implementado");
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
+        assertThat(json.get("categoriaId").asString()).isEqualTo("5");
+        assertThat(json.get("aviso").asString()).contains("no tiene cuerpo implementado");
     }
 
     /** El PDF del namespace es el mismo del reporte legacy: se reutiliza su golden. */

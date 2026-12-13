@@ -1,7 +1,11 @@
 package um.haberes.report.reports.librosueldos;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MvcResult;
@@ -35,14 +39,14 @@ class LibroSueldosUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("filas")).hasSize(2);
         var gomez = json.get("filas").get(0);
-        assertThat(gomez.get("legajoId").asText()).isEqualTo("1001");
-        assertThat(gomez.get("cuil").asText()).isEqualTo("27-20111222-4");
-        assertThat(gomez.get("dependencia").asText()).isEqualTo("Facultad de Ingeniería");
-        assertThat(gomez.get("neto").asText()).isEqualTo("1.250.000,25");
-        assertThat(json.get("filas").get(1).get("dependencia").asText()).isEmpty();
+        assertThat(gomez.get("legajoId").asString()).isEqualTo("1001");
+        assertThat(gomez.get("cuil").asString()).isEqualTo("27-20111222-4");
+        assertThat(gomez.get("dependencia").asString()).isEqualTo("Facultad de Ingeniería");
+        assertThat(gomez.get("neto").asString()).isEqualTo("1.250.000,25");
+        assertThat(json.get("filas").get(1).get("dependencia").asString()).isEmpty();
     }
 
     @Test

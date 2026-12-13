@@ -1,7 +1,11 @@
 package um.haberes.report.reports.designacionesdocente;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.DocenteDesignacionDto;
@@ -33,14 +37,14 @@ class DesignacionesDocenteUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("docentes")).hasSize(2);
         var gomez = json.get("docentes").get(0);
         assertThat(gomez.get("legajoId").asLong()).isEqualTo(1001);
-        assertThat(gomez.get("apellidoNombre").asText()).isEqualTo("Gómez, Ana");
+        assertThat(gomez.get("apellidoNombre").asString()).isEqualTo("Gómez, Ana");
         assertThat(gomez.get("filas")).hasSize(2);
-        assertThat(gomez.get("filas").get(0).get("dictado").asText()).isEqualTo("Anual");
-        assertThat(gomez.get("filas").get(0).get("horasDesignacion").asText()).isEqualTo("10.0");
+        assertThat(gomez.get("filas").get(0).get("dictado").asString()).isEqualTo("Anual");
+        assertThat(gomez.get("filas").get(0).get("horasDesignacion").asString()).isEqualTo("10.0");
     }
 
     @Test

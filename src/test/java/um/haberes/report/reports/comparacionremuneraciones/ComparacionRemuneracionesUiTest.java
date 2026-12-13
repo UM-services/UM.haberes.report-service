@@ -1,7 +1,11 @@
 package um.haberes.report.reports.comparacionremuneraciones;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.DependenciaDto;
@@ -32,20 +36,20 @@ class ComparacionRemuneracionesUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("anho").asInt()).isEqualTo(2026);
         assertThat(json.get("mes").asInt()).isEqualTo(9);
         assertThat(json.get("anhoAnterior").asInt()).isEqualTo(2026);
         assertThat(json.get("mesAnterior").asInt()).isEqualTo(8);
         assertThat(json.get("dependencias")).hasSize(2);
-        assertThat(json.get("dependencias").get(0).get("nombre").asText()).isEqualTo("Rectorado");
+        assertThat(json.get("dependencias").get(0).get("nombre").asString()).isEqualTo("Rectorado");
         assertThat(json.get("dependencias").get(0).get("filas")).hasSize(2);
-        assertThat(json.get("dependencias").get(1).get("nombre").asText())
+        assertThat(json.get("dependencias").get(1).get("nombre").asString())
                 .isEqualTo("Facultad de Ingeniería");
         var gomez = json.get("dependencias").get(0).get("filas").get(0);
-        assertThat(gomez.get("apellidoNombre").asText()).isEqualTo("Gómez, Ana");
-        assertThat(gomez.get("brutoPorcentaje").asText()).isEqualTo("7,14%");
-        assertThat(gomez.get("netoDiferencia").asText()).isEqualTo("100.000");
+        assertThat(gomez.get("apellidoNombre").asString()).isEqualTo("Gómez, Ana");
+        assertThat(gomez.get("brutoPorcentaje").asString()).isEqualTo("7,14%");
+        assertThat(gomez.get("netoDiferencia").asString()).isEqualTo("100.000");
     }
 
     @Test
@@ -56,7 +60,7 @@ class ComparacionRemuneracionesUiTest extends AbstractReportIntegrationTest {
                 .perform(get(BASE + "/data/2026/9/2026/8").header(HEADER, API_KEY))
                 .andReturn();
 
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("dependencias")).isEmpty();
     }
 

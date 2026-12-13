@@ -1,7 +1,11 @@
 package um.haberes.report.reports.cantidadcargos;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.FacultadDto;
@@ -34,15 +38,15 @@ class CantidadCargosUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("anho").asInt()).isEqualTo(2026);
         assertThat(json.get("filas")).hasSize(2);
         var gomez = json.get("filas").get(0);
-        assertThat(gomez.get("legajoId").asText()).isEqualTo("1001");
-        assertThat(gomez.get("facultad").asText()).isEqualTo("Facultad de Ingeniería");
+        assertThat(gomez.get("legajoId").asString()).isEqualTo("1001");
+        assertThat(gomez.get("facultad").asString()).isEqualTo("Facultad de Ingeniería");
         assertThat(gomez.get("anuales").asInt()).isEqualTo(1);
-        assertThat(gomez.get("bruto").asText()).isEqualTo("1.234.567,89");
-        assertThat(json.get("filas").get(1).get("bruto").asText()).isEmpty();
+        assertThat(gomez.get("bruto").asString()).isEqualTo("1.234.567,89");
+        assertThat(json.get("filas").get(1).get("bruto").asString()).isEmpty();
     }
 
     @Test
