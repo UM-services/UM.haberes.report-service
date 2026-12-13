@@ -1,6 +1,6 @@
 package um.haberes.report.reports.cursodocente;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.CategoriaDto;

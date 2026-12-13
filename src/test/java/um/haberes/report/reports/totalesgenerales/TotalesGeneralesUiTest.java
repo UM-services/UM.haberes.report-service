@@ -1,6 +1,10 @@
 package um.haberes.report.reports.totalesgenerales;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.CodigoDto;
@@ -35,19 +39,19 @@ class TotalesGeneralesUiTest extends AbstractReportIntegrationTest {
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
         assertThat(result.getResponse().getContentType()).contains("application/json");
 
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("anho").asInt()).isEqualTo(2026);
         assertThat(json.get("mes").asInt()).isEqualTo(9);
         assertThat(json.get("grupos")).hasSize(4);
-        assertThat(json.get("grupos").get(0).get("nombre").asText()).isEqualTo("Remunerativo");
-        assertThat(json.get("grupos").get(0).get("filas").get(0).get("codigoId").asText())
+        assertThat(json.get("grupos").get(0).get("nombre").asString()).isEqualTo("Remunerativo");
+        assertThat(json.get("grupos").get(0).get("filas").get(0).get("codigoId").asString())
                 .isEqualTo("100");
-        assertThat(json.get("grupos").get(0).get("filas").get(0).get("total").asText())
+        assertThat(json.get("grupos").get(0).get("filas").get(0).get("total").asString())
                 .isEqualTo("1234567.89");
-        assertThat(json.get("grupos").get(0).get("subtotal").asText())
+        assertThat(json.get("grupos").get(0).get("subtotal").asString())
                 .isEqualTo("1.333.333,32");
-        assertThat(json.get("grupos").get(2).get("nombre").asText()).isEqualTo("Deducción");
-        assertThat(json.get("grupos").get(2).get("filas").get(0).get("total").asText())
+        assertThat(json.get("grupos").get(2).get("nombre").asString()).isEqualTo("Deducción");
+        assertThat(json.get("grupos").get(2).get("filas").get(0).get("total").asString())
                 .isEqualTo("-45678.9");
     }
 
@@ -59,7 +63,7 @@ class TotalesGeneralesUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("grupos")).isEmpty();
     }
 
@@ -96,7 +100,7 @@ class TotalesGeneralesUiTest extends AbstractReportIntegrationTest {
         GoldenFiles.assertWorkbook("totalesgenerales", "vacio-xlsx", xlsx);
     }
 
-    private void stub(com.fasterxml.jackson.databind.JsonNode fixture) {
+    private void stub(tools.jackson.databind.JsonNode fixture) {
         when(totalMensualClient.findAllByPeriodo(2026, 9))
                 .thenReturn(Fixtures.list(fixture, "totalMensuales", TotalMensualDto.class));
         when(codigoClient.findAllByPeriodo(2026, 9))

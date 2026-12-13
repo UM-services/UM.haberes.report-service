@@ -20,7 +20,7 @@
       "respuesta": "Autorizado por Secretaría Académica",
       "transferido": 0,
       "curso": { "cursoId": 601, "nombre": "Análisis Matemático I", "facultadId": 2, "geograficaId": 1, "anual": 1 },
-      "cargoTipo": { "cargoTipoId": 1, "acargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
+      "cargoTipo": { "cargoTipoId": 1, "aCargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
       "persona": { "legajoId": 1001, "apellido": "Gómez", "nombre": "Ana" }
     },
     {
@@ -42,7 +42,7 @@
       "respuesta": "Aprobado con dictamen favorable",
       "transferido": 0,
       "curso": { "cursoId": 602, "nombre": "Física II", "facultadId": 2, "geograficaId": 1, "semestre2": 1 },
-      "cargoTipo": { "cargoTipoId": 2, "acargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 },
+      "cargoTipo": { "cargoTipoId": 2, "aCargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 },
       "persona": { "legajoId": 1002, "apellido": "Pérez", "nombre": "Juan" }
     },
     {
@@ -64,7 +64,7 @@
       "respuesta": "Rechazada: falta documentación",
       "transferido": 0,
       "curso": { "cursoId": 603, "nombre": "Álgebra Lineal", "facultadId": 2, "geograficaId": 1, "semestre1": 1 },
-      "cargoTipo": { "cargoTipoId": 3, "acargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 },
+      "cargoTipo": { "cargoTipoId": 3, "aCargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 },
       "persona": { "legajoId": 1003, "apellido": "López", "nombre": "María" }
     },
     {
@@ -86,7 +86,7 @@
       "respuesta": "Pendiente de autorización",
       "transferido": 0,
       "curso": { "cursoId": 604, "nombre": "Contabilidad General", "facultadId": 2, "geograficaId": 2, "anual": 1 },
-      "cargoTipo": { "cargoTipoId": 1, "acargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
+      "cargoTipo": { "cargoTipoId": 1, "aCargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
       "persona": { "legajoId": 1004, "apellido": "Díaz", "nombre": "Carlos" }
     },
     {
@@ -108,7 +108,7 @@
       "respuesta": "Aceptada",
       "transferido": 1,
       "curso": { "cursoId": 605, "nombre": "Derecho Constitucional", "facultadId": 2, "geograficaId": 2, "semestre1": 1, "semestre2": 1 },
-      "cargoTipo": { "cargoTipoId": 3, "acargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 },
+      "cargoTipo": { "cargoTipoId": 3, "aCargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 },
       "persona": { "legajoId": 1005, "apellido": "Ruiz", "nombre": "Lucía" }
     }
   ],
@@ -133,7 +133,7 @@
       "rechazado": 0,
       "respuesta": "Autorizado por Secretaría Académica",
       "curso": { "cursoId": 601, "nombre": "Análisis Matemático I", "facultadId": 2, "geograficaId": 1, "anual": 1 },
-      "cargoTipo": { "cargoTipoId": 1, "acargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
+      "cargoTipo": { "cargoTipoId": 1, "aCargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
       "persona": { "legajoId": 1001, "apellido": "Gómez", "nombre": "Ana" }
     }
   ],
@@ -154,7 +154,7 @@
       "rechazado": 0,
       "respuesta": "Aprobado con dictamen favorable",
       "curso": { "cursoId": 602, "nombre": "Física II", "facultadId": 2, "geograficaId": 1, "semestre2": 1 },
-      "cargoTipo": { "cargoTipoId": 2, "acargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 },
+      "cargoTipo": { "cargoTipoId": 2, "aCargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 },
       "persona": { "legajoId": 1002, "apellido": "Pérez", "nombre": "Juan" }
     }
   ],
@@ -175,7 +175,7 @@
       "rechazado": 1,
       "respuesta": "Rechazada: falta documentación",
       "curso": { "cursoId": 603, "nombre": "Álgebra Lineal", "facultadId": 2, "geograficaId": 1, "semestre1": 1 },
-      "cargoTipo": { "cargoTipoId": 3, "acargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 },
+      "cargoTipo": { "cargoTipoId": 3, "aCargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 },
       "persona": { "legajoId": 1003, "apellido": "López", "nombre": "María" }
     }
   ],
@@ -196,7 +196,7 @@
       "rechazado": 0,
       "respuesta": "Pendiente de autorización",
       "curso": { "cursoId": 604, "nombre": "Contabilidad General", "facultadId": 2, "geograficaId": 2, "anual": 1 },
-      "cargoTipo": { "cargoTipoId": 1, "acargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
+      "cargoTipo": { "cargoTipoId": 1, "aCargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
       "persona": { "legajoId": 1004, "apellido": "Díaz", "nombre": "Carlos" }
     }
   ],
@@ -218,7 +218,7 @@
       "rechazado": 0,
       "respuesta": "Aceptada",
       "curso": { "cursoId": 605, "nombre": "Derecho Constitucional", "facultadId": 2, "geograficaId": 2, "semestre1": 1, "semestre2": 1 },
-      "cargoTipo": { "cargoTipoId": 3, "acargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 },
+      "cargoTipo": { "cargoTipoId": 3, "aCargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 },
       "persona": { "legajoId": 1005, "apellido": "Ruiz", "nombre": "Lucía" }
     }
   ]

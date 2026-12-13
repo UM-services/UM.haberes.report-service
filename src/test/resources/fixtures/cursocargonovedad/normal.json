@@ -27,7 +27,7 @@
         "facultad": { "facultadId": 2, "nombre": "Facultad de Ingeniería", "reducido": "FI" },
         "geografica": { "geograficaId": 1, "nombre": "Campus Universitario", "reducido": "CU" }
       },
-      "cargoTipo": { "cargoTipoId": 1, "acargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
+      "cargoTipo": { "cargoTipoId": 1, "aCargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
       "persona": { "legajoId": 1001, "apellido": "Gómez", "nombre": "Ana", "dependenciaId": 10 }
     },
     {
@@ -57,7 +57,7 @@
         "facultad": { "facultadId": 2, "nombre": "Facultad de Ingeniería", "reducido": "FI" },
         "geografica": { "geograficaId": 2, "nombre": "Sede San Rafael", "reducido": "SR" }
       },
-      "cargoTipo": { "cargoTipoId": 3, "acargo": 0, "nombre": "Ayudante de Segunda", "precedencia": 3 },
+      "cargoTipo": { "cargoTipoId": 3, "aCargo": 0, "nombre": "Ayudante de Segunda", "precedencia": 3 },
       "persona": { "legajoId": 1002, "apellido": "Pérez", "nombre": "Juan", "dependenciaId": 10 }
     },
     {
@@ -86,7 +86,7 @@
         "facultad": { "facultadId": 3, "nombre": "Facultad de Ciencias Económicas", "reducido": "FCE" },
         "geografica": { "geograficaId": 1, "nombre": "Campus Universitario", "reducido": "CU" }
       },
-      "cargoTipo": { "cargoTipoId": 2, "acargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 },
+      "cargoTipo": { "cargoTipoId": 2, "aCargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 },
       "persona": { "legajoId": 1003, "apellido": "López", "nombre": "María", "dependenciaId": 20 }
     },
     {
@@ -116,7 +116,7 @@
         "facultad": { "facultadId": 4, "nombre": "Facultad de Derecho", "reducido": "FD" },
         "geografica": { "geograficaId": 2, "nombre": "Sede San Rafael", "reducido": "SR" }
       },
-      "cargoTipo": { "cargoTipoId": 1, "acargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
+      "cargoTipo": { "cargoTipoId": 1, "aCargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
       "persona": { "legajoId": 1004, "apellido": "Díaz", "nombre": "Carlos", "dependenciaId": 10 }
     },
     {
@@ -166,7 +166,7 @@
         "facultad": { "facultadId": 3, "nombre": "Facultad de Ciencias Económicas", "reducido": "FCE" },
         "geografica": { "geograficaId": 1, "nombre": "Campus Universitario", "reducido": "CU" }
       },
-      "cargoTipo": { "cargoTipoId": 2, "acargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 },
+      "cargoTipo": { "cargoTipoId": 2, "aCargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 },
       "persona": { "legajoId": 1003, "apellido": "López", "nombre": "María", "dependenciaId": 20 }
     },
     {

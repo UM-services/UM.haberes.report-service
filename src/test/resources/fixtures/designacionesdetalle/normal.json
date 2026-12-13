@@ -161,8 +161,8 @@
     { "categoriaId": 7, "nombre": "Jefe de Trabajos Prácticos", "basico": 850000.50, "docente": 1 }
   ],
   "cargoTipos": [
-    { "cargoTipoId": 1, "acargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
-    { "cargoTipoId": 2, "acargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 }
+    { "cargoTipoId": 1, "aCargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
+    { "cargoTipoId": 2, "aCargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 }
   ],
   "designacionTipos": [
     { "designacionTipoId": 1, "nombre": "Ordinaria", "horasSemanales": 10.00, "horasTotales": 40.00, "simples": 1 },

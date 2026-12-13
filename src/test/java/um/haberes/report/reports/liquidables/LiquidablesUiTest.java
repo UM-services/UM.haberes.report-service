@@ -1,7 +1,11 @@
 package um.haberes.report.reports.liquidables;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.PersonaDto;
@@ -29,14 +33,14 @@ class LiquidablesUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("filas")).hasSize(3);
         var gomez = json.get("filas").get(0);
-        assertThat(gomez.get("legajoId").asText()).isEqualTo("1001");
-        assertThat(gomez.get("apellidoNombre").asText()).isEqualTo("Gómez, Ana");
-        assertThat(gomez.get("estado").asText()).isEqualTo("1");
-        assertThat(gomez.get("dependenciaNombre").asText()).isEqualTo("Facultad de Ingeniería");
-        assertThat(json.get("filas").get(2).get("dependenciaNombre").asText()).isEmpty();
+        assertThat(gomez.get("legajoId").asString()).isEqualTo("1001");
+        assertThat(gomez.get("apellidoNombre").asString()).isEqualTo("Gómez, Ana");
+        assertThat(gomez.get("estado").asString()).isEqualTo("1");
+        assertThat(gomez.get("dependenciaNombre").asString()).isEqualTo("Facultad de Ingeniería");
+        assertThat(json.get("filas").get(2).get("dependenciaNombre").asString()).isEmpty();
     }
 
     @Test

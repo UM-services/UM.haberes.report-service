@@ -76,7 +76,7 @@
         "horasSemanales": 6,
         "desarraigo": 1,
         "curso": { "cursoId": 300, "nombre": "Análisis Matemático I", "facultadId": 2, "geograficaId": 1, "anual": 1, "semestre1": 0, "semestre2": 0, "nivelId": 1 },
-        "cargoTipo": { "cargoTipoId": 1, "acargo": 1, "nombre": "Profesor Titular", "precedencia": 1 }
+        "cargoTipo": { "cargoTipoId": 1, "aCargo": 1, "nombre": "Profesor Titular", "precedencia": 1 }
       },
       {
         "cursoCargoId": 9003,
@@ -88,7 +88,7 @@
         "horasSemanales": 8,
         "desarraigo": 0,
         "curso": { "cursoId": 302, "nombre": "Taller de Electricidad", "facultadId": 15, "geograficaId": 1, "anual": 0, "semestre1": 0, "semestre2": 1, "nivelId": 2 },
-        "cargoTipo": { "cargoTipoId": 2, "acargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 }
+        "cargoTipo": { "cargoTipoId": 2, "aCargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 }
       }
     ],
     "121": [
@@ -102,7 +102,7 @@
         "horasSemanales": 4,
         "desarraigo": 0,
         "curso": { "cursoId": 301, "nombre": "Contabilidad Básica", "facultadId": 2, "geograficaId": 1, "anual": 0, "semestre1": 1, "semestre2": 0, "nivelId": 1 },
-        "cargoTipo": { "cargoTipoId": 3, "acargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 }
+        "cargoTipo": { "cargoTipoId": 3, "aCargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 }
       }
     ]
   },

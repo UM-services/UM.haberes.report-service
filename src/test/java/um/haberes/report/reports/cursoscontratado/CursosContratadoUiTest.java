@@ -1,7 +1,11 @@
 package um.haberes.report.reports.cursoscontratado;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.CargoTipoDto;
@@ -34,16 +38,16 @@ class CursosContratadoUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("filas")).hasSize(2);
         var sosa = json.get("filas").get(0);
-        assertThat(sosa.get("cuit").asText()).isEqualTo("20-11111111-3");
-        assertThat(sosa.get("apellidoNombre").asText()).isEqualTo("Sosa, Luis");
-        assertThat(sosa.get("periodo").asText()).isEqualTo("9/2026");
-        assertThat(sosa.get("curso").asText()).isEqualTo("Análisis Matemático I");
-        assertThat(sosa.get("horas").asText()).isEqualTo("6.5");
-        assertThat(sosa.get("dictado").asText()).isEqualTo("Anual");
-        assertThat(json.get("filas").get(1).get("dictado").asText()).isEqualTo("2do Semestre");
+        assertThat(sosa.get("cuit").asString()).isEqualTo("20-11111111-3");
+        assertThat(sosa.get("apellidoNombre").asString()).isEqualTo("Sosa, Luis");
+        assertThat(sosa.get("periodo").asString()).isEqualTo("9/2026");
+        assertThat(sosa.get("curso").asString()).isEqualTo("Análisis Matemático I");
+        assertThat(sosa.get("horas").asString()).isEqualTo("6.5");
+        assertThat(sosa.get("dictado").asString()).isEqualTo("Anual");
+        assertThat(json.get("filas").get(1).get("dictado").asString()).isEqualTo("2do Semestre");
     }
 
     @Test
