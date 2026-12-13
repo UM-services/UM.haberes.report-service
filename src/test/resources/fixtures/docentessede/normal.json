@@ -34,7 +34,7 @@
       "designacionTipoId": 1,
       "categoriaId": 1,
       "desarraigo": 1,
-      "cargoTipo": { "cargoTipoId": 1, "acargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
+      "cargoTipo": { "cargoTipoId": 1, "aCargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
       "persona": { "legajoId": 1001, "apellido": "Gómez", "nombre": "Ana" },
       "designacionTipo": { "designacionTipoId": 1, "nombre": "Ordinaria", "horasSemanales": 10.00, "horasTotales": 40.00, "simples": 1 }
     },
@@ -50,7 +50,7 @@
       "designacionTipoId": 2,
       "categoriaId": 2,
       "desarraigo": 0,
-      "cargoTipo": { "cargoTipoId": 3, "acargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 3 },
+      "cargoTipo": { "cargoTipoId": 3, "aCargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 3 },
       "persona": { "legajoId": 1002, "apellido": "Pérez", "nombre": "Juan" },
       "designacionTipo": { "designacionTipoId": 2, "nombre": "Interina", "horasSemanales": 6.00, "horasTotales": 24.00, "simples": 1 }
     }
@@ -102,8 +102,8 @@
     }
   ],
   "cargoTipos": [
-    { "cargoTipoId": 2, "acargo": 0, "nombre": "Ayudante de Segunda", "precedencia": 4 },
-    { "cargoTipoId": 4, "acargo": 1, "nombre": "Profesor Adjunto", "precedencia": 2 }
+    { "cargoTipoId": 2, "aCargo": 0, "nombre": "Ayudante de Segunda", "precedencia": 4 },
+    { "cargoTipoId": 4, "aCargo": 1, "nombre": "Profesor Adjunto", "precedencia": 2 }
   ],
   "personasTesoreria": [
     { "uniqueId": 1, "personaId": 7001, "documentoId": 12345678, "apellido": "Díaz", "nombre": "Carlos", "cuit": "20-12345678-9" },

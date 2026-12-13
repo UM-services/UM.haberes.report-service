@@ -1,7 +1,11 @@
 package um.haberes.report.reports.docentessede;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.CargoTipoDto;
@@ -41,8 +45,8 @@ class DocentesSedeUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(404);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
-        assertThat(json.get("detail").asText()).contains("No existe el registro");
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
+        assertThat(json.get("detail").asString()).contains("No existe el registro");
     }
 
     @Test
@@ -54,15 +58,15 @@ class DocentesSedeUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
-        assertThat(json.get("facultad").asText()).isEqualTo("Facultad de Ingeniería");
-        assertThat(json.get("geografica").asText()).isEqualTo("Sede San Rafael");
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
+        assertThat(json.get("facultad").asString()).isEqualTo("Facultad de Ingeniería");
+        assertThat(json.get("geografica").asString()).isEqualTo("Sede San Rafael");
         assertThat(json.get("cursos")).hasSize(2);
         var primerCurso = json.get("cursos").get(0);
-        assertThat(primerCurso.get("periodo").asText()).isEqualTo("Anual");
+        assertThat(primerCurso.get("periodo").asString()).isEqualTo("Anual");
         assertThat(primerCurso.get("filas")).hasSize(2);
-        assertThat(primerCurso.get("filas").get(0).get("docente").asText()).isEqualTo("Gómez, Ana");
-        assertThat(primerCurso.get("filas").get(1).get("designacion").asText()).isEqualTo("Contratado");
+        assertThat(primerCurso.get("filas").get(0).get("docente").asString()).isEqualTo("Gómez, Ana");
+        assertThat(primerCurso.get("filas").get(1).get("designacion").asString()).isEqualTo("Contratado");
     }
 
     @Test

@@ -1,7 +1,11 @@
 package um.haberes.report.reports.basicosperiodo;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.CargoClaseDetalleDto;
@@ -35,33 +39,33 @@ class BasicosPeriodoUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("filas")).hasSize(4);
 
         var cargo = json.get("filas").get(0);
-        assertThat(cargo.get("legajoId").asText()).isEqualTo("1001");
-        assertThat(cargo.get("dependencia").asText()).isEqualTo("Facultad de Ingeniería");
-        assertThat(cargo.get("claseCodigo").asText()).isEqualTo("1");
-        assertThat(cargo.get("basico").asText()).isEqualTo("1.234.567,89");
-        assertThat(cargo.get("jornada").asText()).isEqualTo("1");
-        assertThat(cargo.get("horasJornada").asText()).isEmpty();
+        assertThat(cargo.get("legajoId").asString()).isEqualTo("1001");
+        assertThat(cargo.get("dependencia").asString()).isEqualTo("Facultad de Ingeniería");
+        assertThat(cargo.get("claseCodigo").asString()).isEqualTo("1");
+        assertThat(cargo.get("basico").asString()).isEqualTo("1.234.567,89");
+        assertThat(cargo.get("jornada").asString()).isEqualTo("1");
+        assertThat(cargo.get("horasJornada").asString()).isEmpty();
 
         var clase = json.get("filas").get(1);
-        assertThat(clase.get("claseCodigo").asText()).isEqualTo("Clase A");
-        assertThat(clase.get("categoriaCargo").asText()).isEqualTo("Ayudante / Turno mañana");
-        assertThat(clase.get("basico").asText()).isEqualTo("5.000,00");
-        assertThat(clase.get("jornada").asText()).isEqualTo("10");
+        assertThat(clase.get("claseCodigo").asString()).isEqualTo("Clase A");
+        assertThat(clase.get("categoriaCargo").asString()).isEqualTo("Ayudante / Turno mañana");
+        assertThat(clase.get("basico").asString()).isEqualTo("5.000,00");
+        assertThat(clase.get("jornada").asString()).isEqualTo("10");
 
         var porHora = json.get("filas").get(2);
-        assertThat(porHora.get("legajoId").asText()).isEqualTo("1002");
-        assertThat(porHora.get("horasJornada").asText()).isEqualTo("20");
-        assertThat(porHora.get("jornada").asText()).isEmpty();
+        assertThat(porHora.get("legajoId").asString()).isEqualTo("1002");
+        assertThat(porHora.get("horasJornada").asString()).isEqualTo("20");
+        assertThat(porHora.get("jornada").asString()).isEmpty();
 
         var adicional = json.get("filas").get(3);
-        assertThat(adicional.get("claseCodigo").asText()).isEqualTo("981");
-        assertThat(adicional.get("categoriaCargo").asText()).isEqualTo("Adicional");
-        assertThat(adicional.get("basico").asText()).isEqualTo("2.500,00");
-        assertThat(adicional.get("jornada").asText()).isEqualTo("1");
+        assertThat(adicional.get("claseCodigo").asString()).isEqualTo("981");
+        assertThat(adicional.get("categoriaCargo").asString()).isEqualTo("Adicional");
+        assertThat(adicional.get("basico").asString()).isEqualTo("2.500,00");
+        assertThat(adicional.get("jornada").asString()).isEqualTo("1");
     }
 
     @Test

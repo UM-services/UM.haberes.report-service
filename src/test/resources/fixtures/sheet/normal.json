@@ -24,9 +24,9 @@
     }
   ],
   "cargoTipos": [
-    { "cargoTipoId": 1, "acargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
-    { "cargoTipoId": 2, "acargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 },
-    { "cargoTipoId": 3, "acargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 }
+    { "cargoTipoId": 1, "aCargo": 1, "nombre": "Profesor Titular", "precedencia": 1 },
+    { "cargoTipoId": 2, "aCargo": 0, "nombre": "Jefe de Trabajos Prácticos", "precedencia": 2 },
+    { "cargoTipoId": 3, "aCargo": 0, "nombre": "Ayudante de Primera", "precedencia": 3 }
   ],
   "cursoCargos": [
     {

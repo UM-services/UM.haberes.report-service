@@ -1,7 +1,11 @@
 package um.haberes.report.reports.totalescodigo;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.CodigoDto;
@@ -31,13 +35,13 @@ class TotalesCodigoUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("filas")).hasSize(3);
         assertThat(json.get("filas").get(0).get("codigoId").asInt()).isEqualTo(10);
-        assertThat(json.get("filas").get(0).get("nombre").asText()).isEqualTo("Sueldo Básico");
-        assertThat(json.get("filas").get(0).get("novedades").asText()).isEqualTo("1.500.000,5");
-        assertThat(json.get("filas").get(0).get("liquidado").asText()).isEqualTo("1.499.999,5");
-        assertThat(json.get("filas").get(0).get("diferencia").asText()).isEqualTo("1");
+        assertThat(json.get("filas").get(0).get("nombre").asString()).isEqualTo("Sueldo Básico");
+        assertThat(json.get("filas").get(0).get("novedades").asString()).isEqualTo("1.500.000,5");
+        assertThat(json.get("filas").get(0).get("liquidado").asString()).isEqualTo("1.499.999,5");
+        assertThat(json.get("filas").get(0).get("diferencia").asString()).isEqualTo("1");
         assertThat(json.get("filas").get(2).get("codigoId").asInt()).isEqualTo(40);
     }
 
@@ -48,7 +52,7 @@ class TotalesCodigoUiTest extends AbstractReportIntegrationTest {
         MvcResult result = mockMvc.perform(get(BASE + "/data/2026/9").header(HEADER, API_KEY))
                 .andReturn();
 
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
         assertThat(json.get("filas")).isEmpty();
     }
 

@@ -5,6 +5,36 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.2] - 2026-12-13
+
+### Changed
+- Actualización de Spring Boot a versión 4.2.0 y de Spring Cloud a versión 2026.0.0
+  (esta última vía `spring-cloud.version`), con las dependencias gestionadas por el BOM
+  del padre.
+- Actualización de OpenPDF a versión 4.0.0 (render de PDF), SpringDoc OpenAPI a versión
+  3.3.0, ZXing (`core` y `javase`) a versión 3.5.4 y `jacoco-maven-plugin` a versión 0.8.16.
+- Se dejan de fijar versiones que ya administra Spring Boot: se elimina la propiedad
+  `lombok.version` (el `pom` sigue usando `${lombok.version}` heredado del padre), la
+  versión explícita de `maven-compiler-plugin` y las entradas de `dependencyManagement`
+  de `commons-lang3` y `commons-fileupload`, que no tenían dependencias declaradas ni usos
+  en el código.
+- Sin cambios en el contrato público del servicio: no se modifican endpoints, DTOs,
+  propiedades de configuración ni la salida de los reportes.
+
+### Tests
+- Los tests que usaban el `ObjectMapper` de Jackson 2 (`com.fasterxml.jackson.databind`) pasan
+  al de Jackson 3 (`tools.jackson.databind`), el que ya usa el servicio desde Spring Boot 4.1:
+  `JsonNode.asText()` pasa a `asString()` y los `ObjectMapper`/`JsonMapper` de test se construyen
+  con `JsonMapper.builder()` y `findAndAddModules()`.
+- Los mappers de test deshabilitan `DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES` para
+  seguir aceptando fixtures con primitivos nulos (el mismo comportamiento de Jackson 3 que
+  documenta el fix 0.10.2), y los fixtures de `cargoTipo` usan la propiedad `aCargo` tal como la
+  expone Jackson 3.
+
+### Documentation
+- `README.md`: se actualizan los badges y el stack tecnológico a Spring Boot 4.2.0,
+  Spring Cloud 2026.0.0, SpringDoc OpenAPI 3.3.0, OpenPDF 4.0.0 y ZXing 3.5.4.
+
 ## [0.11.1] - 2026-12-08
 
 ### Removed
