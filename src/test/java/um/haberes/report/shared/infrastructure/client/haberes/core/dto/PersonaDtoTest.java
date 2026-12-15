@@ -1,5 +1,7 @@
 package um.haberes.report.shared.infrastructure.client.haberes.core.dto;
 
+import tools.jackson.databind.DeserializationFeature;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
@@ -18,7 +20,7 @@ import tools.jackson.databind.json.JsonMapper;
  */
 class PersonaDtoTest {
 
-    private final JsonMapper mapper = JsonMapper.builder().build();
+    private final JsonMapper mapper = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build();
 
     @Test
     void decodificaLaPersonaDeAntiguedadSinDirectivoEtec() {

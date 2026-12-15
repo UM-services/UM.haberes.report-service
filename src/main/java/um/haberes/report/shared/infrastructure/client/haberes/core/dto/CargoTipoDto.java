@@ -11,7 +11,7 @@ public class CargoTipoDto {
 
     private Integer cargoTipoId;
 
-    private byte aCargo = 0;
+        private byte aCargo = 0;
 
     private String nombre = "";
 

@@ -1,7 +1,11 @@
 package um.haberes.report.reports.detallecodigo;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.CodigoDto;
@@ -32,21 +36,21 @@ class DetalleCodigoUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
-        assertThat(json.get("codigoId").asText()).isEqualTo("31");
-        assertThat(json.get("codigoNombre").asText()).isEqualTo("Antigüedad");
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
+        assertThat(json.get("codigoId").asString()).isEqualTo("31");
+        assertThat(json.get("codigoNombre").asString()).isEqualTo("Antigüedad");
         assertThat(json.get("filas")).hasSize(3);
         var gomez = json.get("filas").get(0);
-        assertThat(gomez.get("legajoId").asText()).isEqualTo("1001");
-        assertThat(gomez.get("liquidado").asText()).isEqualTo("123.456,78");
-        assertThat(gomez.get("novedad").asText()).isEqualTo("1.000,50");
-        assertThat(gomez.get("cantidad").asText()).isEqualTo("2");
+        assertThat(gomez.get("legajoId").asString()).isEqualTo("1001");
+        assertThat(gomez.get("liquidado").asString()).isEqualTo("123.456,78");
+        assertThat(gomez.get("novedad").asString()).isEqualTo("1.000,50");
+        assertThat(gomez.get("cantidad").asString()).isEqualTo("2");
         var perez = json.get("filas").get(1);
-        assertThat(perez.get("novedad").asText()).isEmpty();
-        assertThat(perez.get("cantidad").asText()).isEmpty();
+        assertThat(perez.get("novedad").asString()).isEmpty();
+        assertThat(perez.get("cantidad").asString()).isEmpty();
         var lopez = json.get("filas").get(2);
-        assertThat(lopez.get("liquidado").asText()).isEmpty();
-        assertThat(lopez.get("novedad").asText()).isEqualTo("250,00");
+        assertThat(lopez.get("liquidado").asString()).isEmpty();
+        assertThat(lopez.get("novedad").asString()).isEqualTo("250,00");
     }
 
     @Test

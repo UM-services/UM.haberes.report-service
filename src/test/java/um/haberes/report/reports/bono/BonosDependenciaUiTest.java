@@ -1,7 +1,11 @@
 package um.haberes.report.reports.bono;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.BonoLoteDto;
@@ -56,14 +60,14 @@ class BonosDependenciaUiTest extends AbstractReportIntegrationTest {
                 get(BASE + "/data/2026/9/4/A").header(HEADER, API_KEY)).andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
-        assertThat(json.get("dependenciaId").asText()).isEqualTo("4");
-        assertThat(json.get("salida").asText()).isEqualTo("A");
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
+        assertThat(json.get("dependenciaId").asString()).isEqualTo("4");
+        assertThat(json.get("salida").asString()).isEqualTo("A");
         assertThat(json.get("filas")).hasSize(2);
         var primera = json.get("filas").get(0);
-        assertThat(primera.get("legajoId").asText()).isEqualTo("120");
-        assertThat(primera.get("apellidoNombre").asText()).isEqualTo("Gómez, Ana");
-        assertThat(primera.get("mailInstitucional").asText()).isEqualTo("ana.gomez@um.edu.ar");
+        assertThat(primera.get("legajoId").asString()).isEqualTo("120");
+        assertThat(primera.get("apellidoNombre").asString()).isEqualTo("Gómez, Ana");
+        assertThat(primera.get("mailInstitucional").asString()).isEqualTo("ana.gomez@um.edu.ar");
         assertThat(primera.get("bonoEnviado").asBoolean()).isFalse();
         assertThat(json.get("filas").get(1).get("bonoEnviado").asBoolean()).isTrue();
     }
@@ -111,8 +115,8 @@ class BonosDependenciaUiTest extends AbstractReportIntegrationTest {
                 get(BASE + "/pdf/2026/9/99999/A").header(HEADER, API_KEY)).andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(400);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
-        assertThat(json.get("detail").asText()).contains("No hay liquidaciones para la dependencia");
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
+        assertThat(json.get("detail").asString()).contains("No hay liquidaciones para la dependencia");
     }
 
     @Test
@@ -124,10 +128,10 @@ class BonosDependenciaUiTest extends AbstractReportIntegrationTest {
                 post(BASE + "/pdf/2026/9/4/A").header(HEADER, API_KEY)).andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(202);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
-        assertThat(json.get("jobId").asText()).isNotBlank();
-        assertThat(json.get("estado").asText()).isIn("EN_PROCESO", "LISTO");
-        assertThat(esperarFin(json.get("jobId").asText()).get("estado").asText()).isEqualTo("LISTO");
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
+        assertThat(json.get("jobId").asString()).isNotBlank();
+        assertThat(json.get("estado").asString()).isIn("EN_PROCESO", "LISTO");
+        assertThat(esperarFin(json.get("jobId").asString()).get("estado").asString()).isEqualTo("LISTO");
     }
 
     @Test
@@ -138,8 +142,8 @@ class BonosDependenciaUiTest extends AbstractReportIntegrationTest {
 
         JsonNode estado = esperarFin(jobId);
 
-        assertThat(estado.get("jobId").asText()).isEqualTo(jobId);
-        assertThat(estado.get("estado").asText()).isEqualTo("LISTO");
+        assertThat(estado.get("jobId").asString()).isEqualTo(jobId);
+        assertThat(estado.get("estado").asString()).isEqualTo("LISTO");
         assertThat(estado.get("procesados").asInt()).isEqualTo(1);
         assertThat(estado.get("total").asInt()).isEqualTo(1);
         assertThat(estado.get("fallidos")).isEmpty();
@@ -163,8 +167,8 @@ class BonosDependenciaUiTest extends AbstractReportIntegrationTest {
         MvcResult result = mockMvc.perform(
                 post(BASE + "/pdf/2026/9/4/A").header(HEADER, API_KEY)).andReturn();
         assertThat(result.getResponse().getStatus()).isEqualTo(202);
-        return new ObjectMapper().readTree(result.getResponse().getContentAsString())
-                .get("jobId").asText();
+        return JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString())
+                .get("jobId").asString();
     }
 
     /** Espera el fin del job en segundo plano (acotado para no colgar la suite). */
@@ -174,9 +178,9 @@ class BonosDependenciaUiTest extends AbstractReportIntegrationTest {
             MvcResult result = mockMvc.perform(
                     get(BASE + "/pdf/job/" + jobId).header(HEADER, API_KEY)).andReturn();
             assertThat(result.getResponse().getStatus()).isEqualTo(200);
-            JsonNode estado = new ObjectMapper()
+            JsonNode estado = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build()
                     .readTree(result.getResponse().getContentAsString());
-            if (!"EN_PROCESO".equals(estado.get("estado").asText())) {
+            if (!"EN_PROCESO".equals(estado.get("estado").asString())) {
                 return estado;
             }
             Thread.sleep(50);

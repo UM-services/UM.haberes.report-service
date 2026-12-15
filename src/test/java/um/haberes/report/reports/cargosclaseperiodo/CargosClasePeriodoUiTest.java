@@ -1,7 +1,11 @@
 package um.haberes.report.reports.cargosclaseperiodo;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+
+import tools.jackson.databind.json.JsonMapper;
+
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.CargoClaseDetalleDto;
@@ -38,16 +42,16 @@ class CargosClasePeriodoUiTest extends AbstractReportIntegrationTest {
                 .andReturn();
 
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
-        var json = new ObjectMapper().readTree(result.getResponse().getContentAsString());
-        assertThat(json.get("facultad").asText()).isEqualTo("Facultad de Ingeniería");
+        var json = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES).build().readTree(result.getResponse().getContentAsString());
+        assertThat(json.get("facultad").asString()).isEqualTo("Facultad de Ingeniería");
         assertThat(json.get("sedes")).hasSize(2);
-        assertThat(json.get("sedes").get(0).get("nombre").asText())
+        assertThat(json.get("sedes").get(0).get("nombre").asString())
                 .isEqualTo("Campus Universitario");
         var fila = json.get("sedes").get(0).get("filas").get(0);
         assertThat(fila.get("legajoId").asLong()).isEqualTo(1001);
-        assertThat(fila.get("cargo").asText()).isEqualTo("Profesor Titular");
+        assertThat(fila.get("cargo").asString()).isEqualTo("Profesor Titular");
         assertThat(fila.get("periodoDesde").asLong()).isEqualTo(202601L);
-        assertThat(fila.get("clase").asText()).isEqualTo("Primera");
+        assertThat(fila.get("clase").asString()).isEqualTo("Primera");
     }
 
     @Test

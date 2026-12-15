@@ -1,6 +1,6 @@
 package um.haberes.report.support;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import jakarta.mail.Session;
 import jakarta.mail.internet.MimeMessage;
 import um.haberes.report.shared.infrastructure.client.haberes.core.dto.AntiguedadDto;
