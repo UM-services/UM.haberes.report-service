@@ -4,7 +4,7 @@ import um.haberes.report.reports.comparacionremuneraciones.domain.model.Liquidac
 
 import java.util.List;
 
-public interface LiquidacionAcreditadoCatalogPort {
+public interface LiquidacionPeriodoCatalogPort {
 
-    List<LiquidacionRemuneracion> findAllByAcreditado(Integer anho, Integer mes);
+    List<LiquidacionRemuneracion> findAllByPeriodo(Integer anho, Integer mes);
 }
