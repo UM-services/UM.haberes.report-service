@@ -54,9 +54,9 @@ class ComparacionRemuneracionesReportTest extends AbstractReportIntegrationTest 
     }
 
     private void stub(JsonNode fixture) {
-        when(liquidacionClient.findAllByAcreditado(2026, 9))
+        when(liquidacionClient.findAllByPeriodo(2026, 9, 0))
                 .thenReturn(Fixtures.list(fixture, "liquidacionesActual", LiquidacionDto.class));
-        when(liquidacionClient.findAllByAcreditado(2026, 8))
+        when(liquidacionClient.findAllByPeriodo(2026, 8, 0))
                 .thenReturn(Fixtures.list(fixture, "liquidacionesAnterior", LiquidacionDto.class));
         when(personaClient.findAll())
                 .thenReturn(Fixtures.list(fixture, "personas", PersonaDto.class));
