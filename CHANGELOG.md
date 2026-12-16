@@ -5,6 +5,20 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.3] - 2026-12-16
+
+### Fixed
+- Comparación de Remuneraciones (y la pantalla **Comparación entre Meses Consecutivos**):
+  vuelve a usar el criterio del legacy (`SheetService.comparaConsecutivos`), consultando
+  `GET /liquidacion/periodo/{anho}/{mes}/0` en lugar de `GET /liquidacion/acreditado/{anho}/{mes}`.
+  Así incluye liquidaciones generadas de períodos aún no acreditados (por ejemplo, el mes en curso);
+  antes esos períodos devolvían todas las dependencias vacías. Se renombraron el puerto y el
+  adaptador internos del slice a `LiquidacionPeriodoCatalogPort` / `FeignLiquidacionPeriodoCatalogAdapter`
+  y se agregó un test de regresión que verifica que no se consulte el endpoint de acreditadas.
+
+### Changed
+- El workflow `Generate Documentation` actualiza `actions/upload-pages-artifact` de `v3` a `v5`.
+
 ## [0.11.2] - 2026-12-13
 
 ### Changed

@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import um.haberes.report.reports.comparacionremuneraciones.application.usecases.BuildComparacionRemuneracionesContentUseCaseImpl;
 import um.haberes.report.reports.comparacionremuneraciones.domain.model.ComparacionRemuneracionesContent;
 import um.haberes.report.reports.comparacionremuneraciones.domain.model.LiquidacionRemuneracion;
-import um.haberes.report.reports.comparacionremuneraciones.domain.ports.out.LiquidacionAcreditadoCatalogPort;
+import um.haberes.report.reports.comparacionremuneraciones.domain.ports.out.LiquidacionPeriodoCatalogPort;
 import um.haberes.report.shared.domain.model.DependenciaResumen;
 import um.haberes.report.shared.domain.model.PersonaResumen;
 import um.haberes.report.shared.domain.ports.out.DependenciaCatalogPort;
@@ -20,8 +20,8 @@ import static org.mockito.Mockito.when;
 /** Contenido compartido de "Comparación de Remuneraciones": agrupación, orden y cálculos. */
 class BuildComparacionRemuneracionesContentUseCaseTest {
 
-    private final LiquidacionAcreditadoCatalogPort liquidacionPort =
-            mock(LiquidacionAcreditadoCatalogPort.class);
+    private final LiquidacionPeriodoCatalogPort liquidacionPort =
+            mock(LiquidacionPeriodoCatalogPort.class);
     private final PersonaCatalogPort personaCatalogPort = mock(PersonaCatalogPort.class);
     private final DependenciaCatalogPort dependenciaCatalogPort = mock(DependenciaCatalogPort.class);
     private final BuildComparacionRemuneracionesContentUseCaseImpl useCase =
@@ -30,11 +30,11 @@ class BuildComparacionRemuneracionesContentUseCaseTest {
 
     @Test
     void ordenaDependenciasYPersonasYCalculaDiferencias() {
-        when(liquidacionPort.findAllByAcreditado(2026, 9)).thenReturn(List.of(
+        when(liquidacionPort.findAllByPeriodo(2026, 9)).thenReturn(List.of(
                 new LiquidacionRemuneracion(1002L, new BigDecimal("800000"), new BigDecimal("650000")),
                 new LiquidacionRemuneracion(1001L, new BigDecimal("1500000"), new BigDecimal("1200000")),
                 new LiquidacionRemuneracion(1003L, new BigDecimal("950000.50"), new BigDecimal("700000.25"))));
-        when(liquidacionPort.findAllByAcreditado(2026, 8)).thenReturn(List.of(
+        when(liquidacionPort.findAllByPeriodo(2026, 8)).thenReturn(List.of(
                 new LiquidacionRemuneracion(1001L, new BigDecimal("1400000"), new BigDecimal("1100000"))));
         when(personaCatalogPort.findAll()).thenReturn(List.of(
                 persona(1002L, "Pérez", "Juan", 20),
@@ -58,9 +58,9 @@ class BuildComparacionRemuneracionesContentUseCaseTest {
 
     @Test
     void personaSinLiquidacionAnteriorSeComparaContraCeroYPersonaSinActualSeOmite() {
-        when(liquidacionPort.findAllByAcreditado(2026, 9)).thenReturn(List.of(
+        when(liquidacionPort.findAllByPeriodo(2026, 9)).thenReturn(List.of(
                 new LiquidacionRemuneracion(1002L, new BigDecimal("950000.50"), new BigDecimal("700000.25"))));
-        when(liquidacionPort.findAllByAcreditado(2026, 8)).thenReturn(List.of());
+        when(liquidacionPort.findAllByPeriodo(2026, 8)).thenReturn(List.of());
         when(personaCatalogPort.findAll()).thenReturn(List.of(
                 persona(1001L, "Sin", "Actual", 10),
                 persona(1002L, "Nueva", "Liquidacion", 10)));
@@ -77,8 +77,8 @@ class BuildComparacionRemuneracionesContentUseCaseTest {
 
     @Test
     void sinLiquidacionesNoGeneraDependencias() {
-        when(liquidacionPort.findAllByAcreditado(2026, 9)).thenReturn(List.of());
-        when(liquidacionPort.findAllByAcreditado(2026, 8)).thenReturn(List.of());
+        when(liquidacionPort.findAllByPeriodo(2026, 9)).thenReturn(List.of());
+        when(liquidacionPort.findAllByPeriodo(2026, 8)).thenReturn(List.of());
         when(personaCatalogPort.findAll()).thenReturn(List.of());
         when(dependenciaCatalogPort.findAll()).thenReturn(List.of());
 
