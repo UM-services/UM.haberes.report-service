@@ -8,7 +8,7 @@ import um.haberes.report.reports.comparacionremuneraciones.domain.model.Comparac
 import um.haberes.report.reports.comparacionremuneraciones.domain.model.ComparacionRemuneracionesContent.Fila;
 import um.haberes.report.reports.comparacionremuneraciones.domain.model.LiquidacionRemuneracion;
 import um.haberes.report.reports.comparacionremuneraciones.domain.ports.in.BuildComparacionRemuneracionesContentUseCase;
-import um.haberes.report.reports.comparacionremuneraciones.domain.ports.out.LiquidacionAcreditadoCatalogPort;
+import um.haberes.report.reports.comparacionremuneraciones.domain.ports.out.LiquidacionPeriodoCatalogPort;
 import um.haberes.report.shared.domain.model.DependenciaResumen;
 import um.haberes.report.shared.domain.model.PersonaResumen;
 import um.haberes.report.shared.domain.ports.out.DependenciaCatalogPort;
@@ -33,16 +33,16 @@ public class BuildComparacionRemuneracionesContentUseCaseImpl
 
     private static final NumberFormat FORMAT = NumberFormat.getNumberInstance(new Locale("en", "ES"));
 
-    private final LiquidacionAcreditadoCatalogPort liquidacionPort;
+    private final LiquidacionPeriodoCatalogPort liquidacionPort;
     private final PersonaCatalogPort personaCatalogPort;
     private final DependenciaCatalogPort dependenciaCatalogPort;
 
     @Override
     public ComparacionRemuneracionesContent build(Integer anho, Integer mes, Integer anhoAnterior,
                                                   Integer mesAnterior) {
-        List<LiquidacionRemuneracion> actuales = liquidacionPort.findAllByAcreditado(anho, mes);
+        List<LiquidacionRemuneracion> actuales = liquidacionPort.findAllByPeriodo(anho, mes);
         List<LiquidacionRemuneracion> anteriores =
-                liquidacionPort.findAllByAcreditado(anhoAnterior, mesAnterior);
+                liquidacionPort.findAllByPeriodo(anhoAnterior, mesAnterior);
         List<PersonaResumen> personas = personaCatalogPort.findAll();
         List<DependenciaResumen> dependencias = dependenciaCatalogPort.findAll();
 

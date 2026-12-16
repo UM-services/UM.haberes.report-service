@@ -17,6 +17,9 @@ import um.haberes.report.support.GoldenFiles;
 import um.haberes.report.support.ReportHttp;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
@@ -65,6 +68,21 @@ class ComparacionRemuneracionesUiTest extends AbstractReportIntegrationTest {
     }
 
     @Test
+    void usaElMismoCriterioQueElLegacyEIncluyeLiquidacionesNoAcreditadas() throws Exception {
+        // El fixture no tiene fechaAcreditacion (null), igual que un período todavía abierto.
+        stub(Fixtures.node("comparacionremuneraciones", "normal"));
+
+        MvcResult result = mockMvc
+                .perform(get(BASE + "/data/2026/9/2026/8").header(HEADER, API_KEY))
+                .andReturn();
+
+        assertThat(result.getResponse().getStatus()).isEqualTo(200);
+        verify(liquidacionClient).findAllByPeriodo(2026, 9, 0);
+        verify(liquidacionClient).findAllByPeriodo(2026, 8, 0);
+        verify(liquidacionClient, never()).findAllByAcreditado(anyInt(), anyInt());
+    }
+
+    @Test
     void descargaElPdfDelPeriodo() throws Exception {
         stub(Fixtures.node("comparacionremuneraciones", "normal"));
 
@@ -89,9 +107,9 @@ class ComparacionRemuneracionesUiTest extends AbstractReportIntegrationTest {
     }
 
     private void stub(JsonNode fixture) {
-        when(liquidacionClient.findAllByAcreditado(2026, 9))
+        when(liquidacionClient.findAllByPeriodo(2026, 9, 0))
                 .thenReturn(Fixtures.list(fixture, "liquidacionesActual", LiquidacionDto.class));
-        when(liquidacionClient.findAllByAcreditado(2026, 8))
+        when(liquidacionClient.findAllByPeriodo(2026, 8, 0))
                 .thenReturn(Fixtures.list(fixture, "liquidacionesAnterior", LiquidacionDto.class));
         when(personaClient.findAll())
                 .thenReturn(Fixtures.list(fixture, "personas", PersonaDto.class));
