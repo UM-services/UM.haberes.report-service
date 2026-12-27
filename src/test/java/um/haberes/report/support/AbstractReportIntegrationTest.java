@@ -3,6 +3,8 @@ package um.haberes.report.support;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,12 +68,21 @@ import um.haberes.report.shared.infrastructure.client.tesoreria.core.client.Curs
 @org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
 public abstract class AbstractReportIntegrationTest {
 
+    /** Carpeta de salida propia de cada fork de Surefire (evita carreras entre JVMs). */
+    private static final java.nio.file.Path REPORT_OUTPUT_DIR =
+            java.nio.file.Path.of("target/test-output-it-" + ProcessHandle.current().pid());
+
+    @DynamicPropertySource
+    static void reportOutputDir(DynamicPropertyRegistry registry) {
+        registry.add("path.files", () -> REPORT_OUTPUT_DIR.toString() + "/");
+    }
+
     @Autowired
     protected MockMvc mockMvc;
 
     @org.junit.jupiter.api.BeforeAll
     static void prepararEntorno() throws java.io.IOException {
-        java.nio.file.Files.createDirectories(java.nio.file.Path.of("target/test-output"));
+        java.nio.file.Files.createDirectories(REPORT_OUTPUT_DIR);
         // Los reportes cargan las imagenes por ruta relativa al basedir del modulo.
         org.assertj.core.api.Assertions.assertThat(java.nio.file.Path.of("marca_um.png")).exists();
         org.assertj.core.api.Assertions.assertThat(java.nio.file.Path.of("firma_new.png")).exists();

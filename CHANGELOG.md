@@ -5,6 +5,27 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.4] - 2026-12-27
+
+### Changed
+- Pipeline CI/CD y construcción de la imagen Docker: el `Dockerfile` pasa a ser una imagen
+  runtime-only (`eclipse-temurin:25-jre-alpine`) que copia el JAR ya compilado desde
+  `target/um.haberes.report-service.jar`; ya no compila con Maven dentro de Docker.
+- Los workflows `maven.yml`, `deploy-develop.yml` y `deploy-staging.yml` ejecutan
+  `mvn -B -Dsurefire.forkCount=2 verify`, publican el JAR como artefacto
+  `haberes-report-jar` y el job `build-image` lo descarga antes de construir la imagen. En
+  `maven.yml`, `build-image` ahora depende de `build-and-analyze`. Se agrega `.dockerignore`
+  para acotar el contexto de build.
+- `pom.xml` expone la propiedad `surefire.forkCount` (valor por defecto `1` en local; CI la
+  sobrescribe a `2`) con `reuseForks=true` en `maven-surefire-plugin`.
+
+### Tests
+- Los tests de integración derivados de `AbstractReportIntegrationTest` usan una carpeta de
+  salida propia por fork de Surefire (`target/test-output-it-<pid>`) registrada en `path.files`
+  mediante `@DynamicPropertySource`, evitando carreras entre JVMs al paralelizar la suite.
+
+No hay cambios en el contrato público del servicio ni en la salida de los reportes.
+
 ## [0.11.3] - 2026-12-16
 
 ### Fixed

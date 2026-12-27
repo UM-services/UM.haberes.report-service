@@ -236,13 +236,20 @@ mvn spring-boot:run
 
 ### Docker
 
+El `Dockerfile` es una imagen runtime-only (`eclipse-temurin:25-jre-alpine`): espera el JAR
+ya compilado en `target/um.haberes.report-service.jar` y no ejecuta Maven dentro del build.
+En CI, el job de verificación genera el JAR y lo publica como artefacto para el job que
+construye la imagen.
+
 #### Construcción Local
 ```bash
+mvn -DskipTests package
 docker build -t um-haberes-report-service .
 ```
 
 #### Construcción para Producción
 ```bash
+mvn -DskipTests package
 docker build -t um-haberes-report-service .
 ```
 
